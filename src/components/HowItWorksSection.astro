@@ -1,0 +1,64 @@
+---
+const cards = [
+  {
+    title: 'Agentes IA autónomos',
+    description: 'Procesan, clasifican, timbran y declaran sin que muevas un dedo. Conectado al SAT en tiempo real.',
+    image: '/imag/agentes.png',
+    reverse: false,
+  },
+  {
+    title: 'Dashboard inteligente',
+    description: 'Ves todo de un vistazo: impuestos, flujo de caja, alertas fiscales, predicciones.',
+    image: '/imag/dashboard.png',
+    reverse: true,
+  },
+  {
+    title: 'Contadores especializados',
+    description: 'Cuando la situación es compleja, un humano experto toma el relevo. Sin esperas, sin burocracia.',
+    image: '/imag/contadores.png',
+    reverse: false,
+  },
+];
+---
+
+<section id="como-funciona" class="py-24 relative overflow-hidden bg-white">
+  <div class="absolute inset-0 bg-gradient-to-b from-gray-50 to-white"></div>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-blue/10 border border-brand-blue/20 rounded-full mb-6">
+        <span class="text-brand-blue font-medium">El poder de la tecnología + el toque humano</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        No es solo software. No es solo un contador.
+      </h2>
+      <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+        Es los dos, trabajando juntos. El modelo híbrido que revoluciona la contabilidad en México.
+      </p>
+    </div>
+    
+    <div class="space-y-6">
+      {cards.map((card, index) => (
+        <div class="neon-glow flex flex-col md:flex-row items-stretch bg-white rounded-2xl overflow-hidden border border-gray-100">
+          <div class={`md:w-1/2 h-80 md:h-72 bg-gray-50 flex items-center justify-center p-6 ${card.reverse ? 'md:order-2' : ''}`}>
+            <img src={card.image} alt={card.title} class="w-full h-full object-contain" />
+          </div>
+          <div class="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">{card.title}</h3>
+            <p class="text-gray-500 text-base leading-relaxed">{card.description}</p>
+            <div class="mt-4 w-12 h-1 rounded-full bg-gradient-to-r from-brand-blue to-brand-green"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+    
+    <div class="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#contacto" class="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-green hover:from-brand-blue/80 hover:to-brand-green/80 text-white rounded-xl font-semibold text-lg transition-all">
+        Regístrate
+      </a>
+      <a href="https://wa.me/527712594317" target="_blank" class="px-8 py-4 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white rounded-xl font-semibold text-lg transition-all">
+        Contacta un agente
+      </a>
+    </div>
+  </div>
+</section>

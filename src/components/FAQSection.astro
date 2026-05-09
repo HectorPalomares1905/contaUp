@@ -1,0 +1,66 @@
+---
+const faqs = [
+  {
+    question: '¿La IA puede cometer errores con el SAT?',
+    answer: 'No. ContaUp usa un doble filtro de seguridad: primero el agente IA procesa y valida cada documento, y luego un contador certificado revisa las declaraciones antes de enviarlas. Esta combinación garantiza el 100% de cumplimiento.',
+  },
+  {
+    question: '¿Qué pasa si tengo deudas o atrasos con el SAT?',
+    answer: 'ContaUp te ayuda a regularizar tu situación.Nuestro equipo contable analiza tu caso, crea un plan de regularización y te guía en cada paso para ponerte al día con el SAT.',
+  },
+  {
+    question: '¿Es más caro que un contador tradicional?',
+    answer: 'No. Un contador tradicional cuesta entre $3,000 y $10,000 pesos mensuales y solo trabaja durante su horario. ContaUp cuesta desde $399/mes y trabaja 24/7, detectando errores antes de que se conviertan en problemas.',
+  },
+  {
+    question: '¿Mis datos están seguros?',
+    answer: 'Absolutamente. Usamos encriptación de nivel bancario (AES-256), cumplimos con todas las regulaciones del SAT y nunca compartimos tus datos. Tu información está protegida bajo los más altos estándares de seguridad.',
+  },
+  {
+    question: '¿Puedo cancelar cuando quiera?',
+    answer: 'Sí. Sin contratos forzosos ni penalizaciones. Cancela cuando quieras desde tu panel de usuario. También tienes 30 días de garantía de devolución si no quedas satisfecho.',
+  },
+];
+---
+
+<section id="faq" class="py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Preguntas frecuentes
+      </h2>
+      <p class="text-gray-500 text-lg">
+        Resolvemos tus dudas más comunes.
+      </p>
+    </div>
+    
+    <div class="space-y-4">
+      {faqs.map((faq, index) => (
+        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+          <details class="group">
+            <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+              <span class="text-gray-900 font-medium pr-4">{faq.question}</span>
+              <span class="text-gray-400 group-open:rotate-180 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </summary>
+            <div class="px-6 pb-6 text-gray-500">
+              {faq.answer}
+            </div>
+          </details>
+        </div>
+      ))}
+    </div>
+    
+    <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#contacto" class="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-green hover:from-brand-blue/80 hover:to-brand-green/80 text-white rounded-xl font-semibold text-lg transition-all">
+        Regístrate
+      </a>
+      <a href="https://wa.me/527712594317" target="_blank" class="px-8 py-4 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white rounded-xl font-semibold text-lg transition-all">
+        Contacta un agente
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+---
+const navItems = [
+  { name: 'Cómo funciona', href: '#como-funciona' },
+  { name: 'Características', href: '#caracteristicas' },
+  { name: 'Para quién', href: '#para-quien' },
+  { name: 'Precios', href: '#precios' },
+  { name: 'FAQ', href: '#faq' },
+];
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center group">
+          <img 
+            src="/logo.png" 
+            alt="ContaUp Logo" 
+            class="h-12 w-auto object-contain transition-all duration-300 group-hover:brightness-110"
+          />
+        </a>
+        <a 
+          href="https://wa.me/5217714146964"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 px-4 py-2 bg-[#25D366] hover:bg-[#25D366]/80 text-white rounded-xl font-medium text-sm transition-all"
+          aria-label="Contactar por WhatsApp"
+        >
+          <img src="/images/whatsapp.png" alt="WhatsApp" class="w-4 h-4" />
+          <span class="hidden sm:inline">+52 1 771 414 6964</span>
+        </a>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-8">
+          {navItems.map((item) => (
+          <a href={item.href} class="nav-link text-gray-700 hover:text-brand-blue transition-colors duration-300 font-medium relative" data-section={item.href.slice(1)}>
+            {item.name}
+          </a>
+        ))}
+        <a href="#precios" class="px-4 py-2 bg-brand-blue hover:bg-brand-blue/80 text-white rounded-lg font-medium transition-colors">
+          Regístrate
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+
+  function updateActiveLink() {
+    let current = '';
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 150) {
+        current = section.id;
+      }
+    });
+    navLinks.forEach(link => {
+      const isActive = link.dataset.section === current;
+      link.classList.toggle('active', isActive);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  window.addEventListener('load', updateActiveLink);
+</script>
+
+<style>
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: #6a884f;
+    transition: width 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  .nav-link.active {
+    color: #6a884f;
+    font-weight: 600;
+  }
+  .nav-link.active::after {
+    width: 100%;
+    opacity: 1;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+const features = [
+  {
+    title: 'Facturación CFDI automática',
+    description: 'Genera facturas válidas para el SAT en segundos. Sin errores, sin complicaciones.',
+    image: '/imag/Facturacion_CFDI.png',
+  },
+  {
+    title: 'Declaraciones al SAT sin intervención',
+    description: 'La IA calcula y presenta tus declaraciones automáticamente antes de la fecha límite.',
+    image: '/imag/Declara_al_SAT_sin_intervencion.png',
+  },
+  {
+    title: 'Agente IA que detecta errores',
+    description: 'Identifica inconsistencias antes de que el SAT las detecte. Prevención proactiva.',
+    image: '/imag/agente_ia_errores.png',
+  },
+  {
+    title: 'Alertas predictivas fiscales',
+    description: 'Te avisa de obligaciones próximas antes de que vencan. Tranquilidad garantizada.',
+    image: '/imag/Alertas_predictivas_fiscales.png',
+  },
+  {
+    title: 'Chat con contador certificado',
+    description: 'Acceso a expertos contables. Respuesta en menos de 2 horas cuando la necesitas.',
+    image: '/imag/chat_con_contador_certificado.png',
+  },
+  {
+    title: 'Conexión bancaria automática',
+    description: 'Concilia tus transacciones bancarias automáticamente. Integración total con tu banco.',
+    image: '/imag/conexion_bancaria_automatica.png',
+  },
+];
+---
+
+<section id="caracteristicas" class="py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Todo lo que necesitas para gestionar tu contabilidad
+      </h2>
+      <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+        Funcionalidades diseñadas para que dediques tu tiempo a hacer crecer tu negocio.
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((feature) => (
+        <div class="neon-glow p-6 bg-white border border-gray-200 rounded-2xl hover:border-brand-blue/50 hover:scale-105 transition-all cursor-default flex flex-col">
+          <img src={feature.image} alt={feature.title} class="w-full h-36 object-contain mb-4" loading="lazy" />
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
+          <div class="w-10 h-0.5 bg-gradient-to-r from-brand-blue to-brand-green rounded-full mb-3"></div>
+          <p class="text-gray-500">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+    
+    <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#contacto" class="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-green hover:from-brand-blue/80 hover:to-brand-green/80 text-white rounded-xl font-semibold text-lg transition-all">
+        Regístrate
+      </a>
+      <a href="https://wa.me/527712594317" target="_blank" class="px-8 py-4 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white rounded-xl font-semibold text-lg transition-all">
+        Contacta un agente
+      </a>
+    </div>
+  </div>
+</section>

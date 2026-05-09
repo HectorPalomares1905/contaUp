@@ -1,0 +1,142 @@
+---
+const services = [
+  {
+    name: 'Solo Facturación',
+    description: 'Emite tus CFDI sin complicaciones. Nosotros nos encargamos de todo.',
+    features: [
+      'Facturación CFDI ilimitada',
+      'Timbrado automático',
+      'Cancelación de facturas',
+      'Reportes de facturación',
+      'Soporte por chat',
+    ],
+    cta: 'Solicitar info',
+  },
+  {
+    name: 'Solo Impuestos',
+    description: 'Cálculo y presentación de tus obligaciones fiscales.',
+    features: [
+      'Cálculo de ISR, IVA, IEPS',
+      'Declaraciones automáticas',
+      'Alertas de deadlines',
+      'Optimización fiscal',
+      'Soporte especializado',
+    ],
+    cta: 'Solicitar info',
+  },
+  {
+    name: 'Contabilidad',
+    description: 'Registros, estados financieros y libro diario.',
+    features: [
+      'Registro de transacciones',
+      'Estado de resultados',
+      'Balance general',
+      'Libro diario electronically',
+      'conciliación básica',
+    ],
+    cta: 'Solicitar info',
+  },
+  {
+    name: 'Contabilidad + Impuestos',
+    description: 'Lo mejor de ambos mundos. Contabilidad completa con declaración fiscal.',
+    features: [
+      'Todo de Contabilidad',
+      'Todo de Impuestos',
+      'Declaraciones integradas',
+      'Asesoría fiscal mensual',
+      'Revisión humana garantizada',
+    ],
+    popular: true,
+    cta: 'Solicitar info',
+  },
+  {
+    name: 'Paquete Integral',
+    description: 'Contabilidad + Impuestos + Conciliación bancaria.',
+    features: [
+      'Todo del paquete anterior',
+      'Conciliación de estados de cuenta',
+      'Detección de irregularidades',
+      'Contador asignado',
+      'Soporte prioritario 24/7',
+    ],
+    cta: 'Solicitar info',
+  },
+  {
+    name: 'Ayuda SAT',
+    description: 'Trámites, inscribciones, cancelaciones y más ante el SAT.',
+    features: [
+      'Inscripción al SAT',
+      'Cambios de régimen',
+      'Cancelación de RFC',
+      'Trámites de facturas',
+      'Asesoría en cobranza',
+    ],
+    cta: 'Solicitar info',
+  },
+];
+---
+
+<section id="precios" class="py-8 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-blue/20 to-brand-green/20 border border-brand-blue/30 rounded-full mb-6">
+        <span class="text-gray-700 font-medium">¿Quieres que te demos de alta en el SAT? ¡Lo hacemos sin costo!</span>
+      </div>
+      
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        ¿Qué necesitas?
+      </h2>
+      <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+        Elige el servicio que necesitas. Contamos con precios claros y sin letras chicas.
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {services.map((service) => (
+        <div class={`relative rounded-2xl p-6 ${service.popular ? 'bg-gradient-to-b from-brand-blue/5 to-brand-green/5 border-2 border-brand-blue shadow-md' : 'bg-white border border-gray-200 shadow-sm'}`}>
+          {service.popular && (
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-brand-blue text-white text-sm font-medium rounded-full">
+              Más popular
+            </div>
+          )}
+          
+          <h3 class="text-xl font-bold text-gray-900 mb-2">{service.name}</h3>
+          <p class="text-gray-500 text-sm mb-4">{service.description}</p>
+          
+          <ul class="space-y-2 mb-6">
+            {service.features.map((feature) => (
+              <li class="flex items-start gap-2 text-gray-600 text-sm">
+                <svg class="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          
+          <a href="#contacto" class={`block w-full py-3 rounded-xl font-semibold text-center transition-colors ${service.popular ? 'bg-brand-blue hover:bg-brand-blue/80 text-white' : 'bg-gray-900 hover:bg-gray-800 text-white'}`}>
+            Regístrate
+          </a>
+        </div>
+      ))}
+    </div>
+    
+    <div class="mt-12 text-center">
+      <p class="text-gray-500 mb-8">
+        <span class="text-brand-green font-semibold">✓</span> Precio claro desde el inicio
+        <span class="mx-4">|</span>
+        <span class="text-brand-green font-semibold">✓</span> Sin contratos forzosos
+        <span class="mx-4">|</span>
+        <span class="text-brand-green font-semibold">✓</span> Cancela cuando quieras
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contacto" class="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-green hover:from-brand-blue/80 hover:to-brand-green/80 text-white rounded-xl font-semibold text-lg transition-all">
+          Regístrate
+        </a>
+        <a href="https://wa.me/527712594317" target="_blank" class="px-8 py-4 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white rounded-xl font-semibold text-lg transition-all">
+          Contacta un agente
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
